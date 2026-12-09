@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>007 Mission Board — Preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; display: flex; min-height: 100vh; font-family: Arial, sans-serif; }
+  .sidebar { width: 220px; padding: 24px 16px; }
+  .sidebar h1 { font-size: 1.1rem; margin: 0 0 24px; display: flex; align-items: center; gap: 10px; }
+  .sidebar h1 img { width: 32px; height: 32px; }
+  .sidebar a { display: block; padding: 8px 10px; border-radius: 4px; margin-bottom: 4px; text-decoration: none; }
+  .main { flex: 1; padding: 32px 40px; }
+  .main h2 { margin: 0; font-size: 2rem; }
+  .sub { margin: 4px 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .card { padding: 16px; border-radius: 4px; }
+  .card h3 { margin: 0 0 8px; font-size: 0.9rem; }
+  .graph-wrap { margin-bottom: 24px; padding: 16px; border-radius: 4px; }
+  .brief { padding: 16px; border-radius: 4px; }
+  .brief h3 { margin-top: 0; }
+  label { display:block; margin: 16px 0 6px; font-size: 0.75rem; opacity: 0.7; }
+</style>
+<link rel="stylesheet" href="assets/spy-theme.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h1><img src="assets/emblem.svg"> 007 Mission Board</h1>
+  <a class="active" href="#">Briefing</a>
+  <a href="#">Pipeline</a>
+  <a href="#">Properties</a>
+  <a href="#">Mail</a>
+  <a href="#">Mortgage</a>
+  <a href="#">Team</a>
+  <a href="#">Switches</a>
+  <a href="#">Notes and Documents</a>
+  <a href="#">Ask</a>
+</div>
+
+<div class="main">
+  <div class="briefing-header">
+    <h2>Briefing</h2>
+    <div class="sub">Wednesday, December 9, 2026</div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Today</h3><div>Calendar not connected.</div></div>
+    <div class="card"><h3>Needs your yes</h3><div>Review Mission 2 before starting the next mission.</div></div>
+    <div class="card"><h3>What broke</h3><div>No issues recorded in this view.</div></div>
+  </div>
+
+  <div class="graph-wrap">
+    <h3 style="margin-top:0">Live status</h3>
+    <canvas id="hive-graph"></canvas>
+  </div>
+
+  <div class="brief">
+    <h3>Morning brief · 2026-12-09</h3>
+    <p><strong>Market</strong><br>30-year conventional: 7.37%. Averages, not quotes. Mortgage News Daily, 2026-12-09. Daily change: +0.02 percentage points.</p>
+    <p><strong>Mail that needs you</strong><br>
+    - Outlook returned 10 unread and 0 flagged inbox items<br>
+    - Gmail snapshot returned 5 unread and 0 starred items</p>
+  </div>
+</div>
+
+<script src="assets/hive-graph.js"></script>
+<script>
+  HiveGraph.mount('hive-graph', { nodes: [
+    { id: 'mail', label: 'Mail', status: 'ok' },
+    { id: 'mortgage', label: 'Mortgage', status: 'ok' },
+    { id: 'skyslope', label: 'SkySlope', status: 'warn' },
+    { id: 'flexmls', label: 'Flexmls', status: 'ok' },
+    { id: 'boldtrail', label: 'BoldTrail', status: 'off' },
+    { id: 'ask', label: 'Ask', status: 'ok' },
+  ]});
+</script>
+</body>
+</html>

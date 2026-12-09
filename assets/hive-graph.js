@@ -12,7 +12,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const nodes = (opts && opts.nodes) || [];
-    const colors = { ok: '#c9a227', warn: '#b5742e', off: '#4a5265', line: 'rgba(201,162,39,0.25)' };
+    const colors = { ok: '#8fa3b3', warn: '#c23b3b', off: '#2b3542', line: 'rgba(143,163,179,0.25)' };
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -53,21 +53,27 @@
       });
       ctx.setLineDash([]);
 
-      // center node "M"
+      // center node "M" — gun-sight reticle ring, chrome fill
       const pulse = 4 + Math.sin(t * 2) * 1.5;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, 16 + pulse, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(201,162,39,0.15)';
-      ctx.fill();
+      ctx.arc(c.x, c.y, 18 + pulse, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(143,163,179,0.4)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
       ctx.beginPath();
       ctx.arc(c.x, c.y, 14, 0, Math.PI * 2);
       ctx.fillStyle = colors.ok;
       ctx.fill();
-      ctx.fillStyle = '#0a0e14';
-      ctx.font = 'bold 12px Courier New';
+      ctx.fillStyle = '#05070a';
+      ctx.font = 'bold 12px Consolas';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('M', c.x, c.y + 1);
+      // crosshair dot, red, dead center
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = '#c23b3b';
+      ctx.fill();
 
       // outer nodes
       pts.forEach((p) => {
@@ -75,12 +81,12 @@
         ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
         ctx.fillStyle = colors[p.status] || colors.off;
         ctx.fill();
-        ctx.strokeStyle = '#0a0e14';
+        ctx.strokeStyle = '#05070a';
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        ctx.fillStyle = '#d8dde6';
-        ctx.font = '11px Courier New';
+        ctx.fillStyle = '#c7d0d9';
+        ctx.font = '11px Consolas';
         ctx.textAlign = 'center';
         ctx.fillText(p.label || p.id, p.x, p.y + 20);
       });

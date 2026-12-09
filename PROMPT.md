@@ -2,7 +2,7 @@ Paste everything below the line into Codex, in the same terminal window it's alw
 
 ---
 
-Pull the upgrade pack from https://github.com/REPLACE_ME/007-mission-board-upgrade (clone it to a temp folder, don't commit it into this repo) and apply it to this project:
+Pull the upgrade pack from https://github.com/dakinebadseed27/007-mission-board-upgrade (clone it to a temp folder, don't commit it into this repo) and apply it to this project:
 
 1. **Branding.** Copy `assets/emblem.svg` into `board/assets/emblem.svg`. Use it as the favicon and next to "007 Mission Board" in the sidebar header on every page.
 
