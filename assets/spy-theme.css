@@ -1,0 +1,108 @@
+/*
+  007 Mission Board — spy/dossier theme overlay.
+  Drop-in: link this AFTER board.css. Overrides colors/fonts only,
+  touches no layout so it can't break existing pages.
+*/
+
+:root {
+  --mb-bg: #0a0e14;
+  --mb-panel: #121825;
+  --mb-panel-2: #1a2230;
+  --mb-border: #3a4255;
+  --mb-gold: #c9a227;
+  --mb-gold-bright: #e9c96b;
+  --mb-red: #8b3a3a;
+  --mb-text: #d8dde6;
+  --mb-text-dim: #8893a6;
+}
+
+body {
+  background: var(--mb-bg) !important;
+  color: var(--mb-text) !important;
+  font-family: 'Courier New', 'Consolas', monospace !important;
+}
+
+/* file-folder tab look for the sidebar */
+nav, .sidebar, #sidebar {
+  background: var(--mb-panel) !important;
+  border-right: 1px solid var(--mb-border) !important;
+}
+
+nav a, .sidebar a {
+  color: var(--mb-text-dim) !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+nav a.active, nav a:hover, .sidebar a.active, .sidebar a:hover {
+  color: var(--mb-gold-bright) !important;
+  background: var(--mb-panel-2) !important;
+}
+
+h1, h2, h3 {
+  color: var(--mb-gold-bright) !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700 !important;
+}
+
+/* case-file panel look */
+.card, .panel, article, .ask-thread article {
+  background: var(--mb-panel) !important;
+  border: 1px solid var(--mb-border) !important;
+  border-left: 3px solid var(--mb-gold) !important;
+}
+
+a { color: var(--mb-gold); }
+
+button, .btn, input[type="submit"] {
+  background: var(--mb-panel-2) !important;
+  color: var(--mb-gold-bright) !important;
+  border: 1px solid var(--mb-gold) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover, .btn:hover {
+  background: var(--mb-gold) !important;
+  color: #0a0e14 !important;
+}
+
+/* "needs your yes" / alert styling reads like a flagged dossier item */
+.alert, .needs-attention {
+  border-left-color: var(--mb-red) !important;
+}
+
+/* classic case-file corner stamp on the briefing header */
+.briefing-header::after {
+  content: "EYES ONLY";
+  float: right;
+  color: var(--mb-red);
+  border: 1px solid var(--mb-red);
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+input, textarea {
+  background: var(--mb-panel-2) !important;
+  color: var(--mb-text) !important;
+  border: 1px solid var(--mb-border) !important;
+}
+
+::placeholder { color: var(--mb-text-dim); }
+
+/* subtle scanline texture, static, no animation (cheap, no GPU load) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+    transparent 1px, transparent 3px
+  );
+  z-index: 9999;
+}
